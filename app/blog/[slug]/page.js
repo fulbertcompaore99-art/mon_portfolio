@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowLeft } from 'lucide-react';
 import { remark } from 'remark';
 import html from 'remark-html';
@@ -39,6 +40,12 @@ export default async function BlogPostPage({ params }) {
       <h1 className="font-display text-3xl sm:text-4xl font-bold text-surface-text mb-4 leading-tight">
         {post.title}
       </h1>
+
+      {post.cover_image && (
+        <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-surface-line mb-8">
+          <Image src={post.cover_image} alt={post.title} fill className="object-cover" />
+        </div>
+      )}
 
       <div className="flex flex-wrap gap-2 mb-10">
         {post.tags?.map((tag) => (

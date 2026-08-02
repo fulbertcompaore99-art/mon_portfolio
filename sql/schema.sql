@@ -79,6 +79,9 @@ create policy "Suppression admin messages" on messages for delete
 -- Colonne icône pour les services (nom d'icône Lucide, ex: Globe, ShieldCheck, Code2)
 alter table services add column if not exists icon text default 'CheckCircle2';
 
+-- Image de couverture pour les articles de blog
+alter table posts add column if not exists cover_image text;
+
 -- =========================================================
 -- SÉCURITÉ (RLS) : lecture publique, écriture réservée
 -- au compte admin connecté
