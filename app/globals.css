@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #F5F7FA;
+  --color-panel: #FFFFFF;
+  --color-line: #E3E8EF;
+  --color-text: #16233D;
+  --color-muted: #5B6B82;
+  --color-navy: #0B1F3A;
+  --color-navy-light: #14315A;
+  --color-orange: #F5821F;
+  --color-orange-dark: #D96D0F;
+}
+
+.dark {
+  --color-bg: #071427;
+  --color-panel: #0F213D;
+  --color-line: #1D3457;
+  --color-text: #EDF1F7;
+  --color-muted: #93A4BE;
+  --color-navy: #050D1C;
+  --color-navy-light: #0F213D;
+  --color-orange: #FF9736;
+  --color-orange-dark: #F5821F;
+}
+
+html {
+  transition: background-color 0.2s ease;
+}
+
+::selection {
+  background-color: var(--color-orange);
+  color: #ffffff;
+}
+
+.prose-post h2 { @apply font-display text-2xl text-surface-text mt-10 mb-4; }
+.prose-post h3 { @apply font-display text-xl text-surface-text mt-8 mb-3; }
+.prose-post p { @apply text-surface-muted leading-relaxed mb-5; }
+.prose-post a { @apply text-brand-orange underline underline-offset-4; }
+.prose-post code { @apply text-brand-orangedark bg-surface-panel px-1.5 py-0.5 rounded text-sm; }
+.prose-post pre { @apply bg-surface-panel border border-surface-line rounded-lg p-4 overflow-x-auto mb-6; }
+.prose-post pre code { @apply bg-transparent p-0; }
+.prose-post ul { @apply list-disc list-inside text-surface-muted mb-5 space-y-1; }
+.prose-post blockquote { @apply border-l-2 border-brand-orange pl-4 italic text-surface-muted mb-5; }
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
